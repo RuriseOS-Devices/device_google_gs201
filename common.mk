@@ -283,8 +283,10 @@ PRODUCT_COPY_FILES += \
 include hardware/google/pixel/HardwareInfo/HardwareInfo.mk
 
 # AiAi Config
+ifneq ($(WITH_GMS),true)
 PRODUCT_COPY_FILES += \
     device/google/gs201/allowlist_com.google.android.as.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/sysconfig/allowlist_com.google.android.as.xml
+endif
 
 # Android Verified Boot
 PRODUCT_COPY_FILES += \
