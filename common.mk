@@ -401,6 +401,10 @@ PRODUCT_PACKAGES += \
     SimpleDeviceConfigOverlayGs201
 endif
 
+# Navigation
+PRODUCT_VENDOR_PROPERTIES += \
+    ro.boot.vendor.overlay.theme=com.android.internal.systemui.navbar.gestural
+
 # Parts
 PRODUCT_PACKAGES += \
     GoogleParts
