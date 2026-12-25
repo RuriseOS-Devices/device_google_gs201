@@ -21,8 +21,14 @@ TARGET_BOARD_PLATFORM := gs201
 AB_OTA_POSTINSTALL_CONFIG += \
 	RUN_POSTINSTALL_system=true \
 	POSTINSTALL_PATH_system=system/bin/otapreopt_script \
-	FILESYSTEM_TYPE_system=ext4 \
 POSTINSTALL_OPTIONAL_system=true
+
+# Keep in sync with BOARD_SYSTEMIMAGE_FILE_SYSTEM_TYPE
+ifeq ($(WITH_GMS),true)
+AB_OTA_POSTINSTALL_CONFIG += FILESYSTEM_TYPE_system=erofs
+else
+AB_OTA_POSTINSTALL_CONFIG += FILESYSTEM_TYPE_system=ext4
+endif
 
 PRODUCT_SOONG_NAMESPACES += \
 	hardware/google/av \

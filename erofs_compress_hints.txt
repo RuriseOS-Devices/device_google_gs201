@@ -1,0 +1,2 @@
+# Keep APEX files uncompressed so that apexd can loop mount them with direct I/O
+0 .*\.apex$
