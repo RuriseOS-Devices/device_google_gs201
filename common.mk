@@ -394,8 +394,12 @@ endif
 PRODUCT_PACKAGES += \
     FrameworkResOverlayLineageGs201 \
     LineageSdkOverlayRestartGs201 \
-    SettingsOverlayBatteryGs201 \
+    SettingsOverlayBatteryGs201
+
+ifneq ($(WITH_GMS),true)
+PRODUCT_PACKAGES += \
     SimpleDeviceConfigOverlayGs201
+endif
 
 # Parts
 PRODUCT_PACKAGES += \
